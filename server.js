@@ -17,7 +17,12 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'Login.html'));
 });
 // --- 2. CONEXIÓN A MONGODB ---
-mongoose.connect('mongodb://127.0.0.1:27017/Heladeria')
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/Heladeria";
+mongoose.connect(MONGODB_URI);
+.then(() => console.log("Conectado a MongoDB"))
+.catch(err => console.error("Error al conectar a MongoDB:", err));
+
+mongoose.connect(GIT ADD .ADD);
     .then(() => console.log('✅ Conectado exitosamente a la base de datos: Heladeria'))
     .catch(err => console.error('❌ Error al conectar a MongoDB:', err));
 
