@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedidos</title>
-    <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         body {
@@ -30,7 +28,6 @@
             padding: 35px 30px;
             position: relative;
         }
-        /* Botón Regresar superior izquierdo */
         .btn-regresar {
             position: absolute;
             top: 20px;
@@ -52,7 +49,6 @@
             background: #e1bee7;
             color: #4a148c;
         }
-        /* Tarjeta interior de Pedidos */
         .pedido-card {
             background: #fdfbf7;
             border: 2px solid #e1bee7;
@@ -66,11 +62,16 @@
             font-weight: 900;
             font-size: 1.8rem;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 6px;
             letter-spacing: 0.5px;
         }
-        
-        /* Estilos para la lista de productos */
+        .usuario-pedido-badge {
+            text-align: center;
+            color: #7b1fa2;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
         .cart-item-row {
             display: flex;
             align-items: center;
@@ -87,6 +88,7 @@
             align-items: center;
             gap: 12px;
             flex-grow: 1;
+            min-width: 0;
         }
         .cart-item-img {
             width: 55px;
@@ -95,6 +97,7 @@
             border-radius: 8px;
             border: 1px solid #ab47bc;
             background: #f3e5f5;
+            flex-shrink: 0;
         }
         .cart-item-details h6 {
             margin: 0;
@@ -108,8 +111,6 @@
             font-weight: 600;
             font-size: 0.85rem;
         }
-
-        /* Control de cantidad selector (+ / -) */
         .quantity-control {
             display: flex;
             align-items: center;
@@ -117,6 +118,7 @@
             border-radius: 50px;
             overflow: hidden;
             background: #f9f4fb;
+            flex-shrink: 0;
         }
         .qty-btn {
             background: transparent;
@@ -144,8 +146,6 @@
             font-size: 0.9rem;
             outline: none;
         }
-
-        /* Total General y Botones */
         .total-section {
             background: #f3e5f5;
             border-radius: 12px;
@@ -169,7 +169,6 @@
             font-size: 1.3rem;
             margin: 0;
         }
-
         .btn-agregar-prod {
             background: linear-gradient(90deg, #ab47bc, #ba68c8);
             border: none;
@@ -220,7 +219,6 @@
             background: linear-gradient(90deg, #c2185b, #ad1457);
             color: white;
         }
-        /* Botón Ubicación - Maps */
         .btn-ubicacion-maps {
             position: absolute;
             bottom: 20px;
@@ -250,51 +248,63 @@
             font-weight: 600;
             padding: 20px;
         }
+        @media (max-width: 576px) {
+            body {
+                flex-direction: column;
+                padding: 14px 10px 24px 10px;
+                gap: 14px;
+            }
+            .main-container {
+                padding: 20px 14px;
+            }
+            .btn-regresar {
+                position: static;
+            }
+            .pedido-card {
+                padding: 18px 12px;
+            }
+            .cart-item-row {
+                padding: 10px;
+                gap: 8px;
+            }
+            .btn-ubicacion-maps {
+                position: static;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="main-container">
-        
-        <!-- Botón Regresar -->
         <a href="Heladería El Bocho.html" class="btn-regresar">
             <i class="bi bi-arrow-left"></i> Regresar
         </a>
-        <br>
 
-        <!-- Tarjeta Principal de Pedidos -->
         <div class="pedido-card">
             <h1 class="pedidos-title">Pedidos</h1>
+            <div id="infoUsuarioPedido" class="usuario-pedido-badge"></div>
 
-            <!-- 👈 Corregido el puerto al 3000 de tu servidor web Express -->
-            <form id="pedidoForm" action="/procesar_pedido" method="POST">
-                
-                <!-- Contenedor Dinámico de la Lista de Productos -->
-                <div id="cartItemsContainer">
-                    <!-- Aquí se cargan los productos seleccionados -->
-                </div>
+            <form id="pedidoForm" action="http://localhost:3000/procesar_pedido" method="POST">
+                <div id="cartItemsContainer"></div>
 
-                <!-- Sección de Precio Total General -->
                 <div class="total-section">
                     <p class="total-label">Precio total:</p>
                     <p class="total-amount" id="totalGeneral">$0.00</p>
                 </div>
 
-                <!-- Campos ocultos -->
                 <input type="hidden" id="inputProductosOcultos" name="productos_json">
                 <input type="hidden" id="inputTotalOculto" name="precio_total">
+                <input type="hidden" id="inputUsuarioOculto" name="usuario">
+                <input type="hidden" id="inputCorreoOculto" name="correo">
 
-                <!-- Botón Agregar más productos -->
                 <button type="button" class="btn btn-agregar-prod" onclick="window.location.href='Heladería El Bocho.html';">
                     <i class="bi bi-plus-circle me-2"></i>Agregar más productos
                 </button>
 
-                <!-- Botón Vaciar Carrito -->
                 <button type="button" id="btnEliminar" class="btn btn-eliminar-prod">
                     <i class="bi bi-trash-fill me-2"></i>Vaciar Carrito
                 </button>
 
-                <!-- Botón Realizar Pedido -->
                 <button type="submit" class="btn btn-realizar-pedido">
                     <i class="bi bi-check-circle me-2"></i>Realizar Pedido
                 </button>
@@ -302,44 +312,50 @@
         </div>
     </div>
 
-    <!-- Botón Maps flotante -->
-    <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
+    <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
         <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
         <span>Ubicación - Maps</span>
     </a>
 
-    <!-- Script de control, confirmación de pedido y validación de invitado -->
     <script>
-        // 🛑 VALIDACIÓN DE INVITADO AL CARGAR LA PÁGINA
-        window.addEventListener('DOMContentLoaded', () => {
-            const esInvitado = localStorage.getItem('modoInvitado') === 'true';
-
-            if (esInvitado) {
-                alert('⚠️ Acceso restringido. Debes iniciar sesión para ver y realizar pedidos.');
-                window.location.href = 'Login.html';
-                return; // Detiene la ejecución
-            }
-
-            cargarCarrito();
-        });
-
         const cartItemsContainer = document.getElementById('cartItemsContainer');
         const totalGeneralEl = document.getElementById('totalGeneral');
         const inputProductosOcultos = document.getElementById('inputProductosOcultos');
         const inputTotalOculto = document.getElementById('inputTotalOculto');
+        const inputUsuarioOculto = document.getElementById('inputUsuarioOculto');
+        const inputCorreoOculto = document.getElementById('inputCorreoOculto');
+        const infoUsuarioPedido = document.getElementById('infoUsuarioPedido');
 
         let listaCarrito = [];
 
-        function cargarCarrito() {
-            listaCarrito = JSON.parse(localStorage.getItem('listaCarrito')) || [];
-            
-            const itemAntiguo = localStorage.getItem('productoPedido');
-            if (itemAntiguo && listaCarrito.length === 0) {
-                listaCarrito.push(JSON.parse(itemAntiguo));
-                localStorage.setItem('listaCarrito', JSON.stringify(listaCarrito));
-                localStorage.removeItem('productoPedido');
+        function sincronizarDatosUsuario() {
+            const usuarioActual = localStorage.getItem('usuarioActual') || 'UsuarioRegistrado';
+            const correoActual = localStorage.getItem('correoActual') || '';
+
+            inputUsuarioOculto.value = usuarioActual;
+            inputCorreoOculto.value = correoActual;
+            infoUsuarioPedido.textContent = correoActual
+                ? `Pedido a nombre de: ${usuarioActual} (${correoActual})`
+                : `Pedido a nombre de: ${usuarioActual}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const esInvitado = localStorage.getItem('modoInvitado') === 'true';
+            const tieneCuenta = localStorage.getItem('cuentaRegistrada') === 'true';
+
+            if (esInvitado || !tieneCuenta) {
+                alert('⚠️ Acceso restringido. Debes iniciar sesión con una cuenta registrada para ver y realizar pedidos.');
+                window.location.href = 'Login.html';
+                return;
             }
 
+            sincronizarDatosUsuario();
+            cargarCarrito();
+        });
+
+        function cargarCarrito() {
+            sincronizarDatosUsuario();
+            listaCarrito = JSON.parse(localStorage.getItem('listaCarrito')) || [];
             renderizarCarrito();
         }
 
@@ -357,8 +373,8 @@
             let sumaTotal = 0;
 
             listaCarrito.forEach((item, index) => {
-                let cantidad = item.cantidad || 1;
-                let subtotal = item.precioUnitario * cantidad;
+                const cantidad = item.cantidad || 1;
+                const subtotal = item.precioUnitario * cantidad;
                 sumaTotal += subtotal;
 
                 const row = document.createElement('div');
@@ -372,9 +388,9 @@
                         </div>
                     </div>
                     <div class="quantity-control">
-                        <button type="button" class="qty-btn" onclick="cambiarCantidad(${index}, -1)">-</button>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidad(${index}, -1)" aria-label="Restar cantidad">-</button>
                         <input type="text" class="qty-input" value="${cantidad}" readonly>
-                        <button type="button" class="qty-btn" onclick="cambiarCantidad(${index}, 1)">+</button>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidad(${index}, 1)" aria-label="Sumar cantidad">+</button>
                     </div>
                 `;
                 cartItemsContainer.appendChild(row);
@@ -399,58 +415,55 @@
             localStorage.setItem('listaCarrito', JSON.stringify(listaCarrito));
             localStorage.setItem('contadorPedidos', listaCarrito.length);
             renderizarCarrito();
-        }
+        };
 
-        // Botón Vaciar Carrito
         document.getElementById('btnEliminar').addEventListener('click', function() {
             localStorage.removeItem('listaCarrito');
             localStorage.setItem('contadorPedidos', '0');
             cargarCarrito();
         });
 
-        // Evento al presionar "Realizar Pedido"
         document.getElementById('pedidoForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Evita recarga inmediata para enviar los datos con fetch
+            e.preventDefault();
 
             if (listaCarrito.length === 0) {
-                alert("⚠️ No se puede realizar el pedido porque no hay productos agregados en el carrito.");
+                alert('⚠️ No se puede realizar el pedido porque no hay productos agregados en el carrito.');
                 return;
             }
 
-            // Enviamos los datos al servidor de Node.js (puerto 3000) mediante fetch
+            sincronizarDatosUsuario();
+
             const formData = new URLSearchParams();
             formData.append('productos_json', inputProductosOcultos.value);
             formData.append('precio_total', inputTotalOculto.value);
+            formData.append('usuario', inputUsuarioOculto.value);
+            formData.append('correo', inputCorreoOculto.value);
 
-            fetch('/procesar_pedido', {
+            fetch('http://localhost:3000/procesar_pedido', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
                 body: formData
             })
-            .then(response => {
+            .then(async response => {
+                const data = await response.json().catch(() => ({}));
                 if (response.ok) {
-                    alert("✅ ¡Pedido realizado correctamente y guardado en MongoDB!\n\nPuedes ir a recoger tu pedido a la Heladería El Bocho. Consulta su ubicación en la parte inferior izquierda de la página.");
-                    
-                    // Limpia los datos guardados en el almacenamiento local
+                    alert('✅ ¡Pedido realizado correctamente y guardado en MongoDB!\n\nPuedes ir a recoger tu pedido a la Heladería El Bocho. Consulta su ubicación en la parte inferior izquierda de la página.');
                     localStorage.removeItem('listaCarrito');
                     localStorage.setItem('contadorPedidos', '0');
-
-                    // Renderiza la pantalla vacía
                     cargarCarrito();
                 } else {
-                    alert("❌ Hubo un error al guardar el pedido en la base de datos.");
+                    alert('❌ ' + (data.error || 'Hubo un error al guardar el pedido en la base de datos.'));
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert("❌ No se pudo conectar con el servidor.");
+                alert('❌ No se pudo conectar con el servidor en http://localhost:3000.');
             });
         });
     </script>
 
-    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

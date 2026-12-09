@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         body {
@@ -35,11 +33,13 @@
             color: #ab47bc;
             margin-bottom: 10px;
             animation: bounce 2s infinite;
+            display: flex;
+            justify-content: center;
         }
         @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-10px);}
-            60% {transform: translateY(-5px);}
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
         }
         .title-brand {
             color: #7b1fa2;
@@ -116,67 +116,243 @@
             color: #4a148c;
             transform: scale(1.05);
         }
+        .modal-content-custom {
+            border-radius: 20px;
+            border: 2px solid #e1bee7;
+            box-shadow: 0 12px 30px rgba(123, 31, 162, 0.25);
+        }
+        .modal-header-custom {
+            background: linear-gradient(90deg, #ab47bc, #7b1fa2);
+            color: #ffffff;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+        .form-control-modal {
+            border-radius: 50px;
+            padding: 10px 18px;
+            border: 2px solid #f3e5f5;
+            background-color: #fdfbf7;
+        }
+        .form-control-modal:focus {
+            border-color: #ab47bc;
+            box-shadow: 0 0 0 0.25rem rgba(171, 71, 188, 0.25);
+            background-color: #ffffff;
+        }
+        @media (max-width: 576px) {
+            body {
+                flex-direction: column;
+                padding: 16px 14px 24px 14px;
+                gap: 14px;
+            }
+            .card-custom {
+                padding: 28px 20px;
+            }
+            .title-brand {
+                font-size: 1.5rem;
+                margin-bottom: 18px;
+            }
+            .btn-ubicacion-maps {
+                position: static;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="card-custom">
-        <!-- Ilustración de Helado -->
         <div class="ice-cream-icon">
             <img src="img1.jpg" class="card-img-top" style="width: 150px;" alt="Logo Heladería">
         </div>
-        
-        <!-- Título -->
+
         <h1 class="title-brand">Heladería "El Bocho"</h1>
 
-        <!-- Botones de Acción -->
+        <div id="alertaPrincipal" class="alert alert-warning d-none text-start small py-2" role="alert"></div>
+
         <div class="d-grid gap-3 my-4">
             <a href="Registro.html" class="btn btn-custom-register">
                 <i class="bi bi-person-plus-fill me-2"></i>Registrarse
             </a>
-            
-            <!-- Botón de ingresar validando si existe cuenta previa -->
-            <button type="button" onclick="intentarIngresarConCuenta()" class="btn btn-custom-login">
+
+            <button type="button" onclick="abrirInterfazIngresoCuenta()" class="btn btn-custom-login">
                 <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar con tu cuenta
             </button>
-            
-            <!-- Botón de invitado -->
+
             <button type="button" onclick="entrarComoInvitado()" class="btn btn-custom-guest">
                 <i class="bi bi-person-heart me-2"></i>Iniciar sesión como invitado
             </button>
         </div>
     </div>
 
-    <!-- Script de control de sesiones -->
-    <script>
-        function intentarIngresarConCuenta() {
-            const cuentaRegistrada = localStorage.getItem('cuentaRegistrada');
+    <!-- Interfaz Modal: Pedir Correo y Nombre de Usuario Registrado -->
+    <div class="modal fade" id="modalIngresoCuenta" tabindex="-1" aria-labelledby="modalIngresoCuentaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="modalIngresoCuentaLabel">
+                        <i class="bi bi-shield-lock-fill me-2"></i>Ingresar con tu cuenta
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="formIngresoCuenta" novalidate>
+                    <div class="modal-body p-4 text-start">
+                        <p class="text-muted small mb-3">
+                            Escribe el <strong>correo</strong> y el <strong>nombre de usuario</strong> con los que te registraste.
+                        </p>
 
-            if (cuentaRegistrada !== 'true') {
+                        <div id="errorModalIngreso" class="alert alert-danger d-none small py-2" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label for="loginCorreo" class="form-label fw-semibold" style="color: #5c4b6e;">Correo registrado:</label>
+                            <input type="email" class="form-control form-control-modal" id="loginCorreo" placeholder="ejemplo@correo.com" required>
+                        </div>
+
+                        <div class="mb-2">
+                            <label for="loginUsuario" class="form-label fw-semibold" style="color: #5c4b6e;">Nombre de usuario:</label>
+                            <input type="text" class="form-control form-control-modal" id="loginUsuario" placeholder="Tu nombre de usuario" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 px-4 pb-4 d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-custom-login flex-grow-1 py-2">
+                            <i class="bi bi-check-circle-fill me-1"></i>Verificar y Entrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
+        <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
+        <span>Ubicación - Maps</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const modalEl = document.getElementById('modalIngresoCuenta');
+        const modalIngreso = new bootstrap.Modal(modalEl);
+        const formIngresoCuenta = document.getElementById('formIngresoCuenta');
+        const loginCorreoInput = document.getElementById('loginCorreo');
+        const loginUsuarioInput = document.getElementById('loginUsuario');
+        const errorModalIngreso = document.getElementById('errorModalIngreso');
+        const alertaPrincipal = document.getElementById('alertaPrincipal');
+
+        function mostrarErrorModal(msg) {
+            errorModalIngreso.textContent = msg;
+            errorModalIngreso.classList.remove('d-none');
+        }
+
+        function ocultarErrorModal() {
+            errorModalIngreso.textContent = '';
+            errorModalIngreso.classList.add('d-none');
+        }
+
+        async function abrirInterfazIngresoCuenta() {
+            ocultarErrorModal();
+            alertaPrincipal.classList.add('d-none');
+
+            let tieneCuentaEnBD = false;
+            try {
+                const resp = await fetch('http://localhost:3000/verificar_cuenta');
+                if (resp.ok) {
+                    const data = await resp.json();
+                    tieneCuentaEnBD = Boolean(data.tieneCuenta);
+                }
+            } catch (e) {
+                const cuentasLocales = JSON.parse(localStorage.getItem('cuentasRegistradas') || '[]');
+                tieneCuentaEnBD = cuentasLocales.length > 0;
+            }
+
+            if (!tieneCuentaEnBD) {
+                localStorage.setItem('cuentaRegistrada', 'false');
+                alertaPrincipal.textContent = 'No tienes ninguna cuenta registrada. Debes registrarte primero para poder entrar con tu cuenta.';
+                alertaPrincipal.classList.remove('d-none');
                 alert('⚠️ No tienes ninguna cuenta registrada. Por favor regístrate primero.');
                 window.location.href = 'Registro.html';
                 return;
             }
 
-            localStorage.setItem('modoInvitado', 'false');
-            localStorage.setItem('usuarioActual', 'UsuarioRegistrado');
-            window.location.href = 'Heladería El Bocho.html';
+            loginCorreoInput.value = '';
+            loginUsuarioInput.value = '';
+            modalIngreso.show();
+            setTimeout(() => loginCorreoInput.focus(), 250);
         }
+
+        formIngresoCuenta.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            ocultarErrorModal();
+
+            const correoIngresado = loginCorreoInput.value.trim().toLowerCase();
+            const usuarioIngresado = loginUsuarioInput.value.trim();
+
+            if (!correoIngresado || !usuarioIngresado) {
+                mostrarErrorModal('Debes escribir tu correo y tu nombre de usuario.');
+                return;
+            }
+
+            try {
+                const resp = await fetch('http://localhost:3000/iniciar_sesion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        correo: correoIngresado,
+                        usuario: usuarioIngresado
+                    })
+                });
+
+                const data = await resp.json().catch(() => ({}));
+
+                if (resp.status === 404 && data.sinCuenta) {
+                    modalIngreso.hide();
+                    alert('⚠️ No tienes ninguna cuenta registrada. Regístrate primero.');
+                    window.location.href = 'Registro.html';
+                    return;
+                }
+
+                if (!resp.ok) {
+                    mostrarErrorModal(data.error || 'Correo o nombre de usuario incorrectos. No puedes entrar.');
+                    return;
+                }
+
+                localStorage.setItem('cuentaRegistrada', 'true');
+                localStorage.setItem('modoInvitado', 'false');
+                localStorage.setItem('sesionActiva', 'true');
+                localStorage.setItem('usuarioActual', data.usuario);
+                localStorage.setItem('correoActual', data.correo);
+                window.location.href = 'Heladería El Bocho.html';
+            } catch (e) {
+                const cuentasLocales = JSON.parse(localStorage.getItem('cuentasRegistradas') || '[]');
+                if (cuentasLocales.length === 0) {
+                    mostrarErrorModal('No hay cuentas registradas. Regístrate primero para acceder.');
+                    return;
+                }
+
+                const encontrada = cuentasLocales.find(
+                    c => c.correo === correoIngresado && c.usuario.toLowerCase() === usuarioIngresado.toLowerCase()
+                );
+
+                if (!encontrada) {
+                    mostrarErrorModal('El correo o el nombre de usuario no coinciden con ninguna cuenta registrada.');
+                    return;
+                }
+
+                localStorage.setItem('cuentaRegistrada', 'true');
+                localStorage.setItem('modoInvitado', 'false');
+                localStorage.setItem('sesionActiva', 'true');
+                localStorage.setItem('usuarioActual', encontrada.usuario);
+                localStorage.setItem('correoActual', encontrada.correo);
+                window.location.href = 'Heladería El Bocho.html';
+            }
+        });
 
         function entrarComoInvitado() {
             localStorage.setItem('modoInvitado', 'true');
+            localStorage.setItem('sesionActiva', 'true');
             localStorage.setItem('usuarioActual', 'Invitado');
+            localStorage.removeItem('correoActual');
             window.location.href = 'Heladería El Bocho.html';
         }
     </script>
-
-    <!-- Botón Maps flotante -->
-    <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
-        <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
-        <span>Ubicación - Maps</span>
-    </a>
-
-    <!-- Bootstrap JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

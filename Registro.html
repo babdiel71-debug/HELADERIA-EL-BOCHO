@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrarse</title>
-    <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         body {
@@ -115,11 +113,30 @@
             color: #4a148c;
             transform: scale(1.05);
         }
+        @media (max-width: 576px) {
+            body {
+                flex-direction: column;
+                padding: 16px 14px 24px 14px;
+                gap: 14px;
+            }
+            .btn-top-left {
+                position: static;
+                align-self: flex-start;
+            }
+            .card-custom {
+                padding: 28px 20px;
+            }
+            .title-brand {
+                margin-bottom: 20px;
+            }
+            .btn-ubicacion-maps {
+                position: static;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Botón superior izquierdo "Regresar" -->
     <a href="Login.html" class="btn-top-left">
         <i class="bi bi-arrow-left me-1"></i>Regresar
     </a>
@@ -127,39 +144,136 @@
     <div class="card-custom">
         <h1 class="title-brand">Heladería "El Bocho"</h1>
 
-        <!-- Formulario apuntando a Express (Puerto 3000) -->
-        <form id="registroForm" action="/procesar_registro" method="POST">
+        <div id="mensajeEstado" class="alert d-none text-start small py-2 mb-3" role="alert"></div>
+
+        <form id="registroForm" action="http://localhost:3000/procesar_registro" method="POST" novalidate>
             <div class="mb-3 text-start">
                 <label for="correo" class="form-label">Correo:</label>
-                <input type="email" class="form-control" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                <input
+                    type="email"
+                    class="form-control"
+                    id="correo"
+                    name="correo"
+                    placeholder="ejemplo@correo.com"
+                    pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+                    required
+                >
+                <div class="form-text small">Ingresa un correo electrónico válido (ejemplo: usuario@gmail.com).</div>
             </div>
 
             <div class="mb-4 text-start">
                 <label for="usuario" class="form-label">Nombre de usuario:</label>
-                <input type="text" class="form-control" id="usuario" name="usuario" placeholder="Tu usuario" required>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Tu usuario"
+                    minlength="3"
+                    maxlength="30"
+                    required
+                >
             </div>
 
             <button type="submit" class="btn btn-custom-register">
-                Validar Registro <i class="bi bi-arrow-right ms-2"></i>iv>
+                Validar Registro <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+        </form>
+    </div>
 
-    <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
+    <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
         <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
         <span>Ubicación - Maps</span>
     </a>
 
-    <!-- Script de guardado de estado de registro -->
     <script>
-        document.getElementById('registroForm').addEventListener('submit', function(event) {
-            if (this.checkValidity()) {
-                // Guarda la bandera que autoriza el inicio de sesión
-                localStorage.setItem('cuentaRegistrada', 'true');
-            } else {
-                this.reportValidity();
+        const registroForm = document.getElementById('registroForm');
+        const correoInput = document.getElementById('correo');
+        const usuarioInput = document.getElementById('usuario');
+        const mensajeEstado = document.getElementById('mensajeEstado');
+
+        const regexCorreoValido = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+
+        function mostrarMensaje(tipo, texto) {
+            mensajeEstado.className = `alert alert-${tipo} text-start small py-2 mb-3`;
+            mensajeEstado.textContent = texto;
+            mensajeEstado.classList.remove('d-none');
+        }
+
+        registroForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const correoNormalizado = correoInput.value.trim().toLowerCase();
+            const usuarioLimpio = usuarioInput.value.trim();
+
+            if (!regexCorreoValido.test(correoNormalizado)) {
+                mostrarMensaje('danger', 'Ingresa un correo electrónico verdadero y con formato válido (por ejemplo: nombre@dominio.com).');
+                correoInput.focus();
+                return;
             }
+
+            if (usuarioLimpio.length < 3) {
+                mostrarMensaje('danger', 'El nombre de usuario debe tener al menos 3 caracteres.');
+                usuarioInput.focus();
+                return;
+            }
+
+            const correosRegistrados = JSON.parse(localStorage.getItem('correosRegistrados') || '[]');
+            const cuentasRegistradas = JSON.parse(localStorage.getItem('cuentasRegistradas') || '[]');
+
+            if (correosRegistrados.includes(correoNormalizado)) {
+                mostrarMensaje('warning', 'Este correo ya está registrado. Intenta con otro correo o inicia sesión con tu cuenta.');
+                alert('⚠️ Este correo ya está registrado.');
+                correoInput.focus();
+                return;
+            }
+
+            const datosEnvio = new URLSearchParams();
+            datosEnvio.append('correo', correoNormalizado);
+            datosEnvio.append('usuario', usuarioLimpio);
+
+            fetch(registroForm.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: datosEnvio
+            })
+            .then(async response => {
+                const data = await response.json().catch(() => ({}));
+
+                if (response.status === 409) {
+                    if (!correosRegistrados.includes(correoNormalizado)) {
+                        correosRegistrados.push(correoNormalizado);
+                        localStorage.setItem('correosRegistrados', JSON.stringify(correosRegistrados));
+                    }
+                    mostrarMensaje('warning', data.error || 'Este correo ya está registrado.');
+                    alert('⚠️ Este correo ya está registrado.');
+                    correoInput.focus();
+                    return;
+                }
+
+                if (!response.ok) {
+                    mostrarMensaje('danger', data.error || 'No se pudo completar el registro.');
+                    return;
+                }
+
+                correosRegistrados.push(correoNormalizado);
+                cuentasRegistradas.push({ correo: correoNormalizado, usuario: usuarioLimpio });
+
+                localStorage.setItem('correosRegistrados', JSON.stringify(correosRegistrados));
+                localStorage.setItem('cuentasRegistradas', JSON.stringify(cuentasRegistradas));
+                localStorage.setItem('cuentaRegistrada', 'true');
+                localStorage.setItem('ultimoUsuarioRegistrado', usuarioLimpio);
+                localStorage.setItem('ultimoCorreoRegistrado', correoNormalizado);
+
+                alert('✅ Registro completado correctamente y guardado en MongoDB. Ya puedes iniciar sesión.');
+                window.location.href = 'Login.html';
+            })
+            .catch(() => {
+                mostrarMensaje('danger', 'No se pudo conectar con el servidor en http://localhost:3000. Verifica que Node.js esté encendido.');
+            });
         });
     </script>
 
-    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
