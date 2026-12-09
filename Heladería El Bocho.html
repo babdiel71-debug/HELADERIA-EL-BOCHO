@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -428,4 +429,436 @@
         });
     </script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería "El Bocho"</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 50%, #81d4fa 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 40px;
+        }
+        /* Contenedor principal para organizar la posición del botón de ubicación */
+        .main-wrapper {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 70px;
+        }
+        /* Barra de navegación superior */
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(2, 136, 209, 0.15);
+            padding: 12px 20px;
+            border-bottom: 2px solid #b3e5fc;
+        }
+        /* Título Principal */
+        .welcome-title {
+            color: #01579b;
+            font-weight: 800;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            margin: 30px 0 25px 0;
+            text-align: center;
+        }
+        /* Tarjetas de productos */
+        .card-producto {
+            background: #ffffff;
+            border-radius: 15px;
+            border: 2px solid #b3e5fc;
+            box-shadow: 0 6px 15px rgba(2, 136, 209, 0.1);
+            transition: transform 0.2s ease;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-producto:hover {
+            transform: translateY(-5px);
+        }
+        /* Caja de imagen */
+        .product-img-box {
+            background: #f1f8e9;
+            height: 140px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px dashed #81d4fa;
+        }
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 6px;
+        }
+        .product-price {
+            font-size: 0.9rem;
+            color: #555555;
+            margin-bottom: 12px;
+        }
+        .btn-add {
+            background: linear-gradient(90deg, #0288d1, #03a9f4);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            width: 100%;
+            box-shadow: 0 3px 8px rgba(2, 136, 209, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-add:hover {
+            background: linear-gradient(90deg, #01579b, #0288d1);
+            color: white;
+        }
+        /* Botón de Ubicación - Maps */
+        .btn-ubicacion-maps {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e1f5fe;
+            border: 2px solid #0288d1;
+            color: #01579b;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(2, 136, 209, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-ubicacion-maps:hover {
+            background: #b3e5fc;
+            color: #01579b;
+            transform: scale(1.05);
+        }
+        /* Notificación Toast flotante */
+        .toast-notificacion {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            background: #2e7d32;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notificación emergente -->
+    <div id="toastNotif" class="toast-notificacion">
+        <i class="bi bi-check-circle-fill fs-5"></i>
+        <span>Producto agregado correctamente</span>
+    </div>
+
+    <!-- Barra Superior -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            
+            <!-- Botón Pedidos a la izquierda -->
+            <a href="Pedidos.html" class="btn btn-outline-primary position-relative">
+                <i class="bi bi-cart-fill"></i> Pedidos
+                <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+            </a>
+
+            <!-- Menú Catálogo y Búsqueda al centro -->
+            <div class="d-flex align-items-center gap-3 mx-auto">
+                <div class="dropdown">
+                    <button class="btn btn-outline-primary dropdown-toggle fw-bold" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-list"></i> Catálogo
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="Paletas.html">Paletas</a></li>
+                        <li><a class="dropdown-item" href="Helados.html">Helados</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Barra de Búsqueda -->
+                <div class="input-group" style="width: 220px;">
+                    <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Buscar producto...">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" id="searchBtn"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+
+            <!-- Botón Salir en el extremo derecho -->
+            <div>
+                <a href="Login.html" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Salir
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <div class="main-wrapper">
+        <div class="container my-4">
+            <!-- Título central -->
+            <h1 class="welcome-title">BIENVENID@S</h1>
+
+            <!-- Cuadrícula de Productos -->
+            <div class="row row-cols-1 row-cols-md-3 g-4" id="productGrid">
+                
+                <!-- Producto 1 -->
+                <div class="col product-item">
+                    <div class="card-producto">
+                        <div class="product-img-box">
+                            <img src="paleta5.jpg" alt="Producto 1">
+                        </div>
+                        <div class="product-title">Paleta de Limón</div>
+                        <div class="product-price">Precio:$10</div>
+                        <button class="btn btn-add">Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="col product-item">
+                    <div class="card-producto">
+                        <div class="product-img-box">
+                            <img src="chamoyada4.jpg" alt="Producto 2">
+                        </div>
+                        <div class="product-title">Chamoyada Grande</div>
+                        <div class="product-price">Precio:$40</div>
+                        <button class="btn btn-add">Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="col product-item">
+                    <div class="card-producto">
+                        <div class="product-img-box">
+                            <img src="helado3.jpg" alt="Producto 3">
+                        </div>
+                        <div class="product-title">Helado de Chocomenta</div>
+                        <div class="product-price">Precio:$20</div>
+                        <button class="btn btn-add">Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="col product-item">
+                    <div class="card-producto">
+                        <div class="product-img-box">
+                            <img src="paleta8.jpg" alt="Producto 4">
+                        </div>
+                        <div class="product-title">Paleta de Crema de Oreo</div>
+                        <div class="product-price">Precio:$30</div>
+                        <button class="btn btn-add">Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="col product-item">
+                    <div class="card-producto">
+                        <div class="product-img-box">
+                            <img src="chamoyada5.jpg" alt="Producto 5">
+                        </div>
+                        <div class="product-title">Chamoyada Preparada</div>
+                        <div class="product-price">Precio:$60</div>
+                        <button class="btn btn-add">Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="col product-item">
+                    <div class="card-producto">
+                        <div class="product-img-box">
+                            <img src="helado6.jpg" alt="Producto 6">
+                        </div>
+                        <div class="product-title">Helado de Coco</div>
+                        <div class="product-price">Precio:$15</div>
+                        <button class="btn btn-add">Agregar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Botón de Ubicación - Maps -->
+        <a href="https://maps.app.goo.gl/Xd7UovQuSU6Kehkd6?g_st=aw" target="_blank" class="btn-ubicacion-maps" title="Ver ubicación en Google Maps">
+            <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
+            <span>Ubicación - Maps</span>
+        </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Unificado con validación de invitado -->
+    <script>
+        const todosLosProductos = [
+            { nombre: "Paleta de Mora", precio: "$10", img: "paleta1.jpg" },
+            { nombre: "Paleta de Uva", precio: "$10", img: "paleta2.jpg" },
+            { nombre: "Paleta de Piña", precio: "$10", img: "paleta3.jpg" },
+            { nombre: "Paleta de Mango", precio: "$15", img: "paleta4.jpg" },
+            { nombre: "Paleta de Limón", precio: "$10", img: "paleta5.jpg" },
+            { nombre: "Paleta de Fresa", precio: "$15", img: "paleta6.jpg" },
+            { nombre: "Paleta de Crema con Coco", precio: "$20", img: "paleta7.jpg" },
+            { nombre: "Paleta de Crema de Oreo", precio: "$30", img: "paleta8.jpg" },
+            { nombre: "Paleta de Crema de Nuez", precio: "$25", img: "Paleta9.jpg" },
+            { nombre: "Paleta de Fresa con Crema", precio: "$30", img: "paleta10.jpg" },
+            { nombre: "Paleta de Crema con Chocolate", precio: "$30", img: "paleta11.jpg" },
+            { nombre: "Paleta de Crema con Almendra", precio: "$30", img: "paleta12.jpg" },
+            { nombre: "Helado de Mora", precio: "$15", img: "helado1.jpg" },
+            { nombre: "Helado Combinado (chocolate y vainilla)", precio: "$15", img: "helado2.jpg" },
+            { nombre: "Helado de Chocomenta", precio: "$20", img: "helado3.jpg" },
+            { nombre: "Helado de Fresa", precio: "$15", img: "helado4.jpg" },
+            { nombre: "Helado de Vainilla", precio: "$20", img: "helado5.jpg" },
+            { nombre: "Helado de Coco", precio: "$15", img: "helado6.jpg" },
+            { nombre: "Chamoyada Chica", precio: "$20", img: "chamoyada1.jpg" },
+            { nombre: "Chamoyada Mediana", precio: "$30", img: "chamoyada2.jpg" },
+            { nombre: "Chamoyada de Paleta", precio: "$15", img: "chamoyada3.jpg" },
+            { nombre: "Chamoyada Grande", precio: "$40", img: "chamoyada4.jpg" },
+            { nombre: "Chamoyada Preparada", precio: "$60", img: "chamoyada5.jpg" },
+            { nombre: "Chamoyada de Paleta Chica", precio: "$10", img: "chamoyada6.jpg" }
+        ];
+
+        const searchInput = document.getElementById('searchInput');
+        const productGrid = document.getElementById('productGrid');
+        const htmlOriginal = productGrid.innerHTML;
+        const toastNotif = document.getElementById('toastNotif');
+        const cartBadge = document.getElementById('cartBadge');
+
+        let listaCarrito = JSON.parse(localStorage.getItem('listaCarrito')) || [];
+        if (cartBadge && listaCarrito.length > 0) {
+            cartBadge.textContent = listaCarrito.length;
+            cartBadge.style.display = 'inline-block';
+        } else if (cartBadge) {
+            cartBadge.style.display = 'none';
+        }
+
+        function mostrarNotificacion() {
+            if (toastNotif) {
+                toastNotif.style.display = 'flex';
+                setTimeout(() => {
+                    toastNotif.style.display = 'none';
+                }, 2500);
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target && (e.target.classList.contains('btn-add') || e.target.classList.contains('btn-agregar'))) {
+                // 🛑 Validación de Invitado
+                const esInvitado = localStorage.getItem('modoInvitado') === 'true';
+                if (esInvitado) {
+                    alert('⚠️ Debes iniciar sesión para acceder a esta función y realizar pedidos.');
+                    window.location.href = 'Login.html';
+                    return;
+                }
+
+                const card = e.target.closest('.card-producto');
+                if (card) {
+                    let nombre = card.querySelector('.product-title, .product-name').textContent;
+                    let precioTexto = card.querySelector('.product-price').textContent;
+                    let imgSrc = card.querySelector('img') ? card.querySelector('img').src : '';
+                    
+                    nombre = nombre.replace('Producto:', '').trim();
+                    let precioNum = parseFloat(precioTexto.replace(/[^0-9.]/g, '')) || 0;
+
+                    const itemSeleccionado = {
+                        nombre: nombre,
+                        precioUnitario: precioNum,
+                        cantidad: 1,
+                        img: imgSrc
+                    };
+
+                    let carritoActual = JSON.parse(localStorage.getItem('listaCarrito')) || [];
+                    carritoActual.push(itemSeleccionado);
+                    
+                    localStorage.setItem('listaCarrito', JSON.stringify(carritoActual));
+                    localStorage.setItem('contadorPedidos', carritoActual.length);
+
+                    if (cartBadge) {
+                        cartBadge.textContent = carritoActual.length;
+                        cartBadge.style.display = 'inline-block';
+                    }
+
+                    mostrarNotificacion();
+                }
+            }
+        });
+
+        function buscarProductos() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (query === "") {
+                productGrid.innerHTML = htmlOriginal;
+                return;
+            }
+
+            const resultados = todosLosProductos.filter(prod => 
+                prod.nombre.toLowerCase().includes(query)
+            );
+
+            productGrid.innerHTML = "";
+
+            if (resultados.length === 0) {
+                productGrid.innerHTML = `
+                    <div class="col-12 text-center my-4" style="color: #01579b; font-weight: 700;">
+                        <i class="bi bi-emoji-frown fs-3"></i><br>
+                        No se encontraron productos que coincidan con "${searchInput.value}"
+                    </div>
+                `;
+            } else {
+                resultados.forEach(prod => {
+                    productGrid.innerHTML += `
+                        <div class="col product-item">
+                            <div class="card-producto">
+                                <div class="product-img-box">
+                                    <img src="${prod.img}" alt="${prod.nombre}">
+                                </div>
+                                <div class="product-title">${prod.nombre}</div>
+                                <div class="product-price">Precio:${prod.precio}</div>
+                                <button class="btn btn-add">Agregar</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        searchInput.addEventListener('input', buscarProductos);
+        
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+>>>>>>> 0cd38a7342daeb570d55e626d79167bf3779e945
 </html>

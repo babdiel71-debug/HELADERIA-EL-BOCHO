@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -247,4 +248,255 @@
 </div>
 
 </body>
+=======
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnología LED - Ventajas y Comparativa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* Secciones de texto */
+        .info-section {
+            background: #eef6fb;
+            padding: 20px;
+            border-left: 5px solid #3498db;
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+
+        .advantages-list, .uses-list {
+            list-style: none;
+        }
+
+        .advantages-list li, .uses-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .advantages-list li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-size: 1.1rem;
+        }
+
+        .uses-list li::before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Tabla estilizada */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #fff;
+        }
+
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: center;
+            padding: 12px 8px;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tecnología e Iluminación LED</h1>
+
+    <!-- Sección de Usos Comunes -->
+    <h2>Usos Comunes</h2>
+    <div class="info-section">
+        <p style="margin-bottom: 10px;">
+            El color de la luz depende del material semiconductor utilizado, lo que permite fabricar LEDs de distintos colores, incluidos visible, infrarrojo y ultravioleta.
+        </p>
+        <ul class="uses-list">
+            <li>Iluminación doméstica e industrial</li>
+            <li>Pantallas, televisores y monitores</li>
+            <li>Indicadores luminosos en dispositivos electrónicos</li>
+            <li>Semáforos, automóviles y sistemas de señalización</li>
+            <li>Aplicaciones médicas, comunicaciones ópticas y más.</li>
+        </ul>
+    </div>
+
+    <!-- Sección de Ventajas -->
+    <h2>Ventajas</h2>
+    <div class="info-section">
+        <ul class="advantages-list">
+            <li><strong>Ahorro de energía:</strong> Consumen hasta un 80-90% menos de electricidad que las bombillas incandescentes tradicionales.</li>
+            <li><strong>Larga vida útil:</strong> Pueden durar entre 15,000 y 50,000 horas o más, dependiendo de la calidad y el uso.</li>
+            <li><strong>Menor generación de calor:</strong> Transforman gran parte de la energía en luz y no en calor.</li>
+            <li><strong>Mayor resistencia:</strong> Son más resistentes a golpes y vibraciones que otros tipos de focos.</li>
+            <li><strong>Variedad de colores y tonos:</strong> Existen LEDs de luz cálida, neutra, fría y de múltiples colores RGB.</li>
+        </ul>
+    </div>
+
+    <!-- Tabla Comparativa -->
+    <h2>Tabla Comparativa de Eficiencia Energética</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Lúmenes</th>
+                    <th>LED</th>
+                    <th>Convencional</th>
+                    <th>Ahorro Energético</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>80 - 110</td>
+                    <td>1 W</td>
+                    <td>10 W</td>
+                    <td>86%</td>
+                </tr>
+                <tr>
+                    <td>110 - 250</td>
+                    <td>2.5 W</td>
+                    <td>70 W</td>
+                    <td>87%</td>
+                </tr>
+                <tr>
+                    <td>250 - 440</td>
+                    <td>4 W</td>
+                    <td>35 W</td>
+                    <td>87%</td>
+                </tr>
+                <tr>
+                    <td>440 - 650</td>
+                    <td>7 W</td>
+                    <td>50 W</td>
+                    <td>87%</td>
+                </tr>
+                <tr>
+                    <td>650 - 800</td>
+                    <td>9 W</td>
+                    <td>80 W</td>
+                    <td>88%</td>
+                </tr>
+                <tr>
+                    <td>800 - 1500</td>
+                    <td>11 W</td>
+                    <td>100 W</td>
+                    <td>86%</td>
+                </tr>
+                <tr>
+                    <td>1500 - 2000</td>
+                    <td>14 W</td>
+                    <td>110 W</td>
+                    <td>86%</td>
+                </tr>
+                <tr>
+                    <td>2000 - 2500</td>
+                    <td>17 W</td>
+                    <td>130 W</td>
+                    <td>85%</td>
+                </tr>
+                <tr>
+                    <td>2500 - 2800</td>
+                    <td>21 W</td>
+                    <td>150 W</td>
+                    <td>83%</td>
+                </tr>
+                <tr>
+                    <td>2800 - 3000</td>
+                    <td>24 W</td>
+                    <td>165 W</td>
+                    <td>83%</td>
+                </tr>
+                <tr>
+                    <td>3000 - 3500</td>
+                    <td>27 W</td>
+                    <td>180 W</td>
+                    <td>84%</td>
+                </tr>
+                <tr>
+                    <td>3500 - 4000</td>
+                    <td>35 W</td>
+                    <td>210 W</td>
+                    <td>83%</td>
+                </tr>
+                <tr>
+                    <td>4000 - 5000</td>
+                    <td>42 W</td>
+                    <td>250 W</td>
+                    <td>83%</td>
+                </tr>
+                <tr>
+                    <td>5000 - 6000</td>
+                    <td>50 W</td>
+                    <td>300 W</td>
+                    <td>83%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+>>>>>>> 0cd38a7342daeb570d55e626d79167bf3779e945
 </html>
