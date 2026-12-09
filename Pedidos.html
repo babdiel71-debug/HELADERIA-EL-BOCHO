@@ -267,7 +267,7 @@
             <h1 class="pedidos-title">Pedidos</h1>
 
             <!-- 👈 Corregido el puerto al 3000 de tu servidor web Express -->
-            <form id="pedidoForm" action="http://localhost:3000/procesar_pedido" method="POST">
+            <form id="pedidoForm" action="/procesar_pedido" method="POST">
                 
                 <!-- Contenedor Dinámico de la Lista de Productos -->
                 <div id="cartItemsContainer">
@@ -422,7 +422,7 @@
             formData.append('productos_json', inputProductosOcultos.value);
             formData.append('precio_total', inputTotalOculto.value);
 
-            fetch('http://localhost:3000/procesar_pedido', {
+            fetch('/procesar_pedido', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
