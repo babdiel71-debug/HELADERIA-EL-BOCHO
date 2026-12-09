@@ -254,7 +254,7 @@
 
             let tieneCuentaEnBD = false;
             try {
-                const resp = await fetch('http://localhost:3000/verificar_cuenta');
+                const resp = await fetch('/verificar_cuenta');
                 if (resp.ok) {
                     const data = await resp.json();
                     tieneCuentaEnBD = Boolean(data.tieneCuenta);
@@ -292,7 +292,7 @@
             }
 
             try {
-                const resp = await fetch('http://localhost:3000/iniciar_sesion', {
+                const resp = await fetch('/iniciar_sesion', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
